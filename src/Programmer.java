@@ -1,11 +1,9 @@
-import java.util.*;
-import java.io.*;
 public class Programmer{
-   String username;
-   int rating;
-   int contests;
-   int solvedProblems;
-   String favTopic;
+   private String username;
+   private int rating;
+   private int contests;
+   private int solvedProblems;
+   private String favTopic;
    Programmer(String username,int rating,int contests,int solvedProblems,String favTopic){
     this.username=username;
     this.rating=rating;
@@ -21,6 +19,23 @@ public class Programmer{
     System.out.println("SolvedProblems: "+solvedProblems);
     System.out.println("FavTopic: "+favTopic);
 
+   }
+   public String getUsername(){
+      return username;
+   }
+   public int getRating(){
+      return rating;
+   }
+   public int getContests(){
+      return contests;
+   }
+
+   public int getSolvedProblems(){
+      return solvedProblems;
+   }
+
+   public String getFavTopic(){
+      return favTopic;
    }
 
 }

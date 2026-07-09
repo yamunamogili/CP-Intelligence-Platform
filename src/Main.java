@@ -1,28 +1,49 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-public class Main{
-    public static void main(String[] args) throws IOException{
-        BufferedReader br = new BufferedReader(new FileReader("../data/programmer.txt"));
-        String line;
-        ArrayList<Programmer> programmers = new ArrayList<>();
-        while ((line = br.readLine()) != null) {
-            String[] parts = line.split(",");
-            String username = parts[0];
-            int rating = Integer.parseInt(parts[1]);
-            int contests = Integer.parseInt(parts[2]);
-            int solvedProblems = Integer.parseInt(parts[3]);
-            String favTopic = parts[4];
-            Programmer p = new Programmer(username,rating,contests,solvedProblems,favTopic);
-            programmers.add(p);
-        }
-        for (Programmer p : programmers) {
-            p.displayInfo();
-            System.out.println();
-        }
-        br.close();
+import java.util.Scanner;
 
-        
+public class Main {
+    public static void main(String[] args) throws IOException {
+        ProgrammerManager manager = new ProgrammerManager();
+        manager.loadProgrammers();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("CP Intelligence Platform");
+        System.out.println("1. Search by Username");
+        System.out.println("2. Search by Rating");
+        System.out.println("3. Search by Contests");
+        System.out.println("4. Search by Solved Problems");
+        System.out.println("5. Search by Favourite Topic");
+        System.out.print("Enter your choice: ");
+        int ch = sc.nextInt();
+        sc.nextLine();
+        switch(ch){
+            case 1:
+                System.out.print("Enter Username: ");
+                String username = sc.nextLine();
+                manager.searchByUsername(username);
+                break;
+            case 2:
+                System.out.print("Enter Rating: ");
+                int rating = sc.nextInt();
+                manager.searchByRating(rating);
+                break;
+            case 3:
+                System.out.print("Enter Contests: ");
+                int contests = sc.nextInt();
+                manager.searchByContests(contests);
+                break;
+            case 4:
+                System.out.print("Enter Solved Problems: ");
+                int solvedProblems = sc.nextInt();
+                manager.searchBySolvedProblems(solvedProblems);
+                break;
+            case 5:
+                System.out.print("Enter Favourite Topic: ");
+                String favTopic = sc.nextLine();
+                manager.searchByFavTopic(favTopic);
+                break;
+            default:
+                System.out.println("Invalid Choice");
+        }
+        sc.close();
     }
 }
